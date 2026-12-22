@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#144b82"><title>Summatime! · Water Hammer</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main id="game" data-screen="loading">
+<canvas id="view" aria-label="Pelican Pier water-blaster game" tabindex="-1"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<header>
+  <div id="place"><span class="pier-mark" aria-hidden="true"><i></i><b></b></span><span><small>COBALT KEY</small><strong id="course-label">Pelican Pier</strong></span></div>
+  <div class="head-actions"><button id="mute" aria-label="Mute sound" aria-pressed="false"><span class="speaker" aria-hidden="true">◖</span><span id="mute-label">Sound on</span></button><button id="pause" aria-label="Pause game">Ⅱ</button></div>
+</header>
+<section id="title-screen" aria-label="Main menu">
+  <div class="logo" aria-label="Summatime! Water Hammer">
+    <div class="setting-sun" aria-hidden="true"></div>
+    <i class="glint one" aria-hidden="true"></i><i class="glint two" aria-hidden="true"></i>
+    <h1 aria-label="Summatime!"><span aria-hidden="true" data-ink="SUMMA">SUMMA</span><span aria-hidden="true" data-ink="TIME!">TIME!</span></h1>
+    <div class="subtitle">Water Hammer</div>
+  </div>
+  <div class="menu-actions"><button id="start" class="primary" disabled><i>▶</i><span>Play course</span></button>
+  <button id="range-start" class="secondary range-entry" disabled>Practice range</button><button id="how" class="secondary" aria-label="How to play">?</button></div>
+</section>
+<section id="rack" aria-labelledby="rack-title" hidden>
+  <div class="rack-menu">
+    <h2 id="rack-title">Blaster rack</h2>
+    <div id="rack-shelves" role="group" aria-label="Blaster shelves"><button>Originals</button><button>Trick shots</button><button>Pool gear</button></div>
+    <div id="rack-list" role="group" aria-label="Practice blasters"></div>
+    <p id="rack-hint"></p>
+    <p id="rack-controls" hidden>Action · Right click or F</p>
+    <div class="rack-actions"><button id="enter-range" class="primary"><i>▶</i><span>Enter range</span></button><button id="rack-back" class="secondary">Back</button></div>
+  </div>
+</section>
+<div id="title-foot" class="rail"><span class="disc" aria-hidden="true"></span><span>SINGLE PLAYER</span><i></i><span>3 HOLES</span><span class="record" id="title-record"></span></div>
+<div id="hud" aria-label="Game status">
+  <div id="hole"><small>HOLE</small> <b id="hole-number">01</b><span> / 03</span></div>
+  <div class="reticle" aria-hidden="true"><i></i></div>
+  <div id="toast" role="status"></div>
+  <div class="score-panel"><small id="score-label">IMPS CLEARED</small><div id="imp-count">0 <em>/ 3</em></div><div class="pips" id="imps"><i></i><i></i><i></i></div><small id="alive" hidden></small></div>
+  <div class="tank-panel"><small id="gun-name">WATER HAMMER</small><div id="ammo">6 <em>/ 6</em></div><div class="pips water" id="charge"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div id="toy-status"></div>
+  <div id="hotbar" role="group" aria-label="Switch blaster" hidden><button id="hot-prev" aria-label="Previous toy" title="Previous toy (Q)">‹</button><button id="hot-next" aria-label="Next toy" title="Next toy (E)">›</button></div>
+  <div id="hint"></div>
+</div>
+<section id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="ticket">
+    <div class="ticket-top"><i class="ticket-wave">≈</i><span id="modal-eyebrow"></span><span class="checkers" aria-hidden="true"></span></div>
+    <h2 id="modal-title"></h2><div id="modal-body"></div>
+    <button id="continue" class="primary"><i>▶</i><span>Continue</span></button>
+    <div class="ticket-actions"><button id="change-gun" hidden>Blaster rack</button><button id="retry" hidden>Restart hole</button><button id="home" hidden>Title screen</button></div>
+  </div>
+</section>
+<div id="touch"><div id="stick" aria-label="Movement pad"><i></i></div><div id="touch-buttons"><button id="action-toy" hidden>Action</button><button id="refill">Refill</button><button id="squirt">Fire</button></div></div>
+<p id="loading" role="status">Opening Pelican Pier…</p>
+</main>
+<script src="../lib/three.min.js"></script><script src="course.js"></script><script src="armory.js"></script><script src="art.js"></script><script src="trick-art.js"></script><script src="tricks.js"></script><script src="sound.js"></script><script src="game.js"></script>
+</body></html>
